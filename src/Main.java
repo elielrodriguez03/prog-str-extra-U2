@@ -27,6 +27,10 @@ public class Main {
             System.out.print("Tipo (1=Red, 2=Hardware, 3=Software): ");
 
             // EJEMPLO COMPLETO de validación con hasNextInt + continue
+            if (!ExtraU2Service.esFolioValido(folio)) {
+                System.out.println("folio invalido");
+                continue;
+            }
             if (!sc.hasNextInt()) {
                 System.out.println("Tipo inválido");
                 return;
@@ -73,13 +77,29 @@ public class Main {
             totalValidas++;
             sumaMinutos += min;
 
-            // TODO A) Conteo por tipo:
-            // - Si tipo == 1 incrementar totalRed
-            // - Si tipo == 2 incrementar totalHardware
-            // - En otro caso (tipo == 3) incrementar totalSoftware
-            // Usa if/else if/else.
+            if(tipo == 1){
+                totalP1++;
+            }
+            else if (tipo == 2){
+                totalP2++;
+            }
+            else{
+                totalP3++;
+            }
 
-            String p = ExtraU2Service.prioridad(sev);
+            String p1 = ExtraU2Service.prioridad(sev);
+            if(p1.equals(p1)){
+                totalP1++;
+            }
+            else if (p1.equals(totalP2)){
+                totalP2++;
+            }
+            {
+                totalP3++;
+            }
+
+
+
 
             // TODO B) Conteo por prioridad:
             // - Si p es "P1" incrementar totalP1
