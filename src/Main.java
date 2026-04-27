@@ -75,13 +75,31 @@ public class Main {
 
             // TODO A) Conteo por tipo:
             // - Si tipo == 1 incrementar totalRed
+            if (tipo == 1){
+                totalRed ++;
+            }
+            else if (tipo == 2){
+                totalHardware ++;
+            }
+            else{
+                totalSoftware ++;
+            }
             // - Si tipo == 2 incrementar totalHardware
+
             // - En otro caso (tipo == 3) incrementar totalSoftware
+
             // Usa if/else if/else.
 
             String p = ExtraU2Service.prioridad(sev);
 
             // TODO B) Conteo por prioridad:
+            if(p == "P1"){
+                totalP1++;
+            }else if(p == "P2"){
+                totalP2++;
+            }else{
+                totalP3++;
+            }
             // - Si p es "P1" incrementar totalP1
             // - Si p es "P2" incrementar totalP2
             // - En otro caso (P3) incrementar totalP3
@@ -90,11 +108,25 @@ public class Main {
             String t = ExtraU2Service.clasificarTiempo(min);
 
             // TODO C) Conteo por tiempo:
+            if(t == "CORTO"){
+                totalCorto++;
+            }else if(t == "MEDIO"){
+                totalMedio++;
+            }else{
+                totalLargo++;
+            }
             // - Si t es "CORTO" incrementar totalCorto
             // - Si t es "MEDIO" incrementar totalMedio
             // - En otro caso (LARGO) incrementar totalLargo
             // Usa if/else if/else.
 
+            boolean v = ExtraU2Service.esAlertaCritica(tipo, sev, visita);
+
+            if (v == true){
+                System.out.print("ALERTA CRITICA");
+                alertaCritica = true;
+                break;
+            }
             // TODO D) Alerta crítica:
             // - Usa el método ExtraU2Service.esAlertaCritica(tipo, sev, visita)
             // - Si regresa true:
